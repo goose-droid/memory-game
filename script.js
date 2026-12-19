@@ -55,7 +55,7 @@ window.onload = (event) => {
     chooseCardPool();
     chooseCardOrder();
     for (let i = 0; i < total; i++) {
-        GameField.innerHTML += `<div class='card'>${cards[i]}</div>` ;
+        GameField.innerHTML += `<div class='card' id='${cards[i]}'>${cards[i]}</div>` ;
     }
 
     const cardDivs = document.querySelectorAll(".card");
