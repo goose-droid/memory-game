@@ -46,10 +46,24 @@ function chooseCardOrder() {
     }
 }
 
+function flipCard(e) {
+    console.log("clicked");
+    e.target.style.backgroundColor = "red";
+}
+
 window.onload = (event) => {
     chooseCardPool();
     chooseCardOrder();
     for (let i = 0; i < total; i++) {
-        GameField.innerHTML += `<div class='card'>${cards[i]}</div>` 
+        GameField.innerHTML += `<div class='card'>${cards[i]}</div>` ;
     }
+
+    const cardDivs = document.querySelectorAll(".card");
+
+    cardDivs.forEach((card) => {
+        
+        card.addEventListener("click", flipCard);
+    })
 }
+
+
