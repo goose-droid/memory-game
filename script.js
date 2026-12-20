@@ -5,6 +5,9 @@ const Images = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 1
 let cardPool = [];
 let cards = [];
 let total = 20;
+let card1 = true;
+let card1id;
+let card2id;
 
 function getRandomNumber(ceiling) {
     return Math.floor(Math.random() * ceiling);
@@ -47,10 +50,24 @@ function chooseCardOrder() {
 }
 
 function flipCard(e) {
-    console.log("clicked");
+    //console.log("clicked");
     let thisid = e.target.id;
-    console.log(thisid);
-    e.target.style.backgroundColor = "red";
+    //console.log(thisid);
+    e.target.style.backgroundColor = "yellow";
+    if (card1) {
+        card1 = false;
+        card1id = thisid;
+    } else {
+        card1 = true;
+        card2id = thisid;
+        if (card1id === card2id) {
+            e.target.style.backgroundColor = "green";
+            document.getElementById(`${card1id}`);
+            //i just realized none of this will work
+            //because IDs have to be unique. 
+        }
+    }
+
 }
 
 window.onload = (event) => {
