@@ -106,8 +106,7 @@ function flipCard(e) {
                 }
             }
         }
-    }
-    
+    }  
 }
 
 window.onload = (event) => {
@@ -125,5 +124,3 @@ window.onload = (event) => {
         card.addEventListener("click", flipCard);
     })
 }
-
-
