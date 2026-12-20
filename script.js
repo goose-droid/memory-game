@@ -48,6 +48,8 @@ function chooseCardOrder() {
 
 function flipCard(e) {
     console.log("clicked");
+    let thisid = e.target.id;
+    console.log(thisid);
     e.target.style.backgroundColor = "red";
 }
 
@@ -55,7 +57,7 @@ window.onload = (event) => {
     chooseCardPool();
     chooseCardOrder();
     for (let i = 0; i < total; i++) {
-        GameField.innerHTML += `<div class='card'>${cards[i]}</div>` ;
+        GameField.innerHTML += `<div class='card' id='${i}'>${cards[i]}</div>` ;
     }
 
     const cardDivs = document.querySelectorAll(".card");
