@@ -1,3 +1,7 @@
+body {
+    background-color: black;
+}
+
 #game-field {
     display: flex;
     flex-wrap:wrap;
@@ -7,10 +11,28 @@
     padding: 25px;
 }
 
+h1 {
+    color: white;
+}
+
 .card {
+    display:flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
     height: 150px;
     width: 150px;
-    background-color: aqua;
-    border: 2px solid blue;
+    background-color: black;
+    border: 5px solid white;
     margin: 10px;
+    padding: 10px;
+    text-align: center;
+    color: white;
+}
+
+.card img {
+    image-rendering: pixelated;
+    flex-grow: 0;
+    transform: scale(2) translate(0px, 15px);
+    
 }

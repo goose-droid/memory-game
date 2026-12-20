@@ -1,6 +1,12 @@
 const GameField = document.getElementById("game-field");
+const DwImages = ["dw-armored-knight.webP", "dw-axe-knight.webP", "dw-blue-dragon.webP", "dw-demon-knight.webP", "dw-drakee.webP", "dw-drakeema.webP", "dw-droll.webP", "dw-drollmagi.webP", "dw-druin.webP", "dw-druinlord.webP", "dw-ghost.webP", "dw-goldman.webP", "dw-golem.webP", "dw-green-dragon.webP", "dw-knight.webP", "dw-magician.webP", "dw-magidrakee.webP", "dw-magiwyvern.webP", "dw-metal-scorpion.webP", "dw-metal-slime.webP", "dw-poltergeist.webP", "dw-red-dragon.webP", "dw-red-slime.webP", "dw-rogue-scorpion.webP", "dw-scorpion.webP", "dw-skeleton.webP", "dw-slime.webP", "dw-specter.webP", "dw-starwyvern.webP", "dw-stoneman.webP", "dw-warlock.webP", "dw-werewolf.webP", "dw-wizard.webP", "dw-wolf.webP", "dw-wolflord.webP", "dw-wraith-knight.webP", "dw-wraith.webP", "dw-wyvern.webP"];
+const DwNames = ["Armored Knight", "Axe Knight", "Blue Dragon", "Demon Knight", "Drakee", "Drakeema", "Droll", "Drollmagi", "Druin", "Druinlord", "Ghost", "Goldman", "Golem", "Green Dragon", "Knight", "Magician", "Magidrakee", "Magiwyvern", "Metal Scorpion", "Metal Slime", "Poltergeist", "Red Dragon", "Red Slime", "Rouge Scorpion", "Scorpion", "Skeleton", "Slime", "Specter", "Starwyvern", "Stoneman", "Warlock", "Werewolf", "Wizard", "Wolf", "Wolflord", "Wraith Knight", "Wraith", "Wyvern"];
+const themes = ["dw"];
+const themeImages = [DwImages];
+const themeNames = [DwNames];
 
-const Images = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+let images = [];
+let names = [];
 
 let cardPool = [];
 let cards = [];
@@ -11,6 +17,14 @@ let card2id;
 let cardDivs;
 let unlocked = true;
 let cardLocks = [];
+
+function setTheme(theme) {
+    let themeIndex = themes.indexOf(theme);
+    images = themeImages[themeIndex];
+    console.log(images);
+    names = themeNames[themeIndex];
+    console.log(names);
+}
 
 function setCardLocks() {
     for (let i = 0; i < cards.length; i++) {
@@ -36,7 +50,7 @@ function chooseCardPool() {
     for (let i = 0; i < (total / 2); i++) {
         let goodNumber = false;
         while (!goodNumber) {
-            let randNo = getRandomNumber(Images.length);
+            let randNo = getRandomNumber(images.length);
             if (countElemtentsInArray(cardPool, randNo) < 1) {
                 cardPool.push(randNo);
                 goodNumber = true;
@@ -83,25 +97,29 @@ function flipCard(e) {
             if (card1) {
                 card1 = false;
                 card1id = thisid;
-                e.target.style.backgroundColor = "yellow";
+                e.target.innerHTML = `<img src='img/${images[cards[thisid]]}'><div>${names[cards[thisid]]}</div>`;
                 endFlip();
             } else {
                 card1 = true;
                 card2id = thisid;
                 if (cards[card1id] === cards[card2id]) {
-                    e.target.style.backgroundColor = "green";
-                    document.getElementById(card1id).style.backgroundColor = "green";
+                    e.target.style.borderColor = "green";
+                    document.getElementById(card1id).style.borderColor = "green";
+                    e.target.innerHTML = `<img src='img/${images[cards[thisid]]}'><div>${names[cards[thisid]]}</div>`;
                     endFlip();
                 } else {
-                    e.target.style.backgroundColor = "red";
-                    document.getElementById(card1id).style.backgroundColor = "red";
+                    e.target.style.borderColor = "red";
+                    document.getElementById(card1id).style.borderColor = "red";
+                    e.target.innerHTML = `<img src='img/${images[cards[thisid]]}'><div>${names[cards[thisid]]}</div>`;
                     setTimeout(() => {
-                        e.target.style.backgroundColor = "aqua";
-                        document.getElementById(card1id).style.backgroundColor = "aqua";
+                        e.target.style.borderColor = "white";
+                        document.getElementById(card1id).style.borderColor = "white";
+                        e.target.innerHTML = "";
+                        document.getElementById(card1id).innerHTML = "";
                         cardLocks[e.target.id] = false;
                         cardLocks[card1id] = false;
                         endFlip();
-                    }, 1500);
+                    }, 800);
                     
                 }
             }
@@ -109,12 +127,13 @@ function flipCard(e) {
     }  
 }
 
-window.onload = (event) => {
+function startGame(theme) {
+    setTheme(theme);
     chooseCardPool();
     chooseCardOrder();
     setCardLocks();
     for (let i = 0; i < total; i++) {
-        GameField.innerHTML += `<div class='card' id='${i}'>${cards[i]}</div>` ;
+        GameField.innerHTML += `<div class='card' id='${i}'></div>` ;
     }
 
     cardDivs = document.querySelectorAll(".card");
@@ -123,4 +142,9 @@ window.onload = (event) => {
         
         card.addEventListener("click", flipCard);
     })
+}
+
+window.onload = (event) => {
+    startGame("dw");
+    
 }
