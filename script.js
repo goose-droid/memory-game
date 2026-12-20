@@ -48,6 +48,8 @@ function chooseCardOrder() {
 
 function flipCard(e) {
     console.log("clicked");
+    let thisid = e.target.id;
+    console.log(thisid);
     e.target.style.backgroundColor = "red";
 }
 
