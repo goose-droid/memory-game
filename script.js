@@ -17,6 +17,7 @@ let card2id;
 let cardDivs;
 let unlocked = true;
 let cardLocks = [];
+let turns = 0;
 
 function setTheme(theme) {
     let themeIndex = themes.indexOf(theme);
@@ -75,12 +76,12 @@ function chooseCardOrder() {
 function endFlip() {
     let foundCards = 0;
     cardDivs.forEach((card) => { 
-        if (card.style.backgroundColor === "green") {
+        if (card.style.borderColor === "green") {
             foundCards++;
         }
     })
     if (foundCards === total) {
-        alert("win!");
+        alert(`You won in ${turns} turns!`);
     } else {
         unlocked = true;
     }
@@ -100,6 +101,7 @@ function flipCard(e) {
                 e.target.innerHTML = `<img src='img/${images[cards[thisid]]}'><div>${names[cards[thisid]]}</div>`;
                 endFlip();
             } else {
+                turns++;
                 card1 = true;
                 card2id = thisid;
                 if (cards[card1id] === cards[card2id]) {
