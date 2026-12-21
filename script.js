@@ -11,6 +11,12 @@ const themes = ["dw", "ebb"];
 const themeImages = [DwImages, EbbImages];
 const themeNames = [DwNames, EbbNames];
 
+const ThemeChoice = document.getElementById("theme-choice");
+const DwButton = document.getElementById("dw-button");
+const EbbButton = document.getElementById("ebb-button");
+const EndingText = document.getElementById("ending-message");
+const GameInfo = document.getElementById("game-info");
+
 let images = [];
 let names = [];
 
@@ -87,7 +93,9 @@ function endFlip() {
         }
     })
     if (foundCards === total) {
-        alert(`You won in ${turns} turns!`);
+        GameInfo.classList.add("hidden");
+        EndingText.innerHTML = `You won in ${turns} turns!`;
+        EndingText.classList.remove("hidden");
     } else {
         unlocked = true;
     }
@@ -108,6 +116,7 @@ function flipCard(e) {
                 endFlip();
             } else {
                 turns++;
+                GameInfo.innerHTML = `Turns: ${turns}`;
                 card1 = true;
                 card2id = thisid;
                 if (cards[card1id] === cards[card2id]) {
@@ -120,8 +129,8 @@ function flipCard(e) {
                     document.getElementById(card1id).style.borderColor = "red";
                     e.target.innerHTML = `<img src='img/${images[cards[thisid]]}'><div>${names[cards[thisid]]}</div>`;
                     setTimeout(() => {
-                        e.target.style.borderColor = "white";
-                        document.getElementById(card1id).style.borderColor = "white";
+                        e.target.style.borderColor = "#c2cbf5";
+                        document.getElementById(card1id).style.borderColor = "#c2cbf5";
                         e.target.innerHTML = "";
                         document.getElementById(card1id).innerHTML = "";
                         cardLocks[e.target.id] = false;
@@ -136,6 +145,9 @@ function flipCard(e) {
 }
 
 function startGame(theme) {
+    ThemeChoice.classList.add("hidden");
+    GameInfo.classList.remove("hidden");
+    GameInfo.innerHTML = `Turns: ${turns}`;
     setTheme(theme);
     chooseCardPool();
     chooseCardOrder();
@@ -153,6 +165,10 @@ function startGame(theme) {
 }
 
 window.onload = (event) => {
-    startGame("ebb");
-    
+    DwButton.addEventListener("click", () => {
+        startGame("dw");
+    });
+    EbbButton.addEventListener("click", () => {
+        startGame("ebb");
+    });    
 }

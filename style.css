@@ -1,18 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Uncial+Antiqua&display=swap');
+
 body {
-    background-color: black;
+    background-image: url("img/stars.gif");
+    font-family: "Ubuntu", sans-serif;
+}
+
+header {
+    display: flex;
+    flex-direction: row;
+    height: 50px;
+    justify-content: space-between;
+    align-items:baseline;
+    max-width: 1000px;
+    margin-top: 5px;
+}
+
+footer {
+    text-align: center;
+}
+
+footer a{
+    text-decoration: none;
+    color: #c2cbf5;
+    font-size: 0.9em;
+    text-decoration: underline;
+    
+}
+
+#wrapper {
+    max-width: 1050px;
+    margin: auto;
+    background-color: #181032;
+    border-radius: 25px;
+    padding: 10px;
+}
+
+button {
+    margin: 10px;
+    padding: 5px;
+    font-size: .9em;
+    background-color: #c2cbf5;
+    color: #000021;
+    font-family: "Ubuntu", sans-serif;
+}
+
+button:hover {
+    background-color: #8ba0ff;
+}
+
+#text-area {
+    font-size: 1.25em;
+    
+    color: #c2cbf5;
+}
+
+
+.hidden {
+    display: none;
 }
 
 #game-field {
     display: flex;
     flex-wrap:wrap;
     flex-direction:row;
-    justify-content: space-around;
+    justify-content: center;
     max-width: 1000px;
     padding: 20px;
 }
 
 h1 {
-    color: white;
+    color: #c2cbf5;
+    margin: 0px;
+    margin-left: 10px;
+    padding: 0px;
+    font-size: 2.25em;
+    font-family:"Uncial Antiqua", serif;
 }
 
 .card {
@@ -22,12 +84,13 @@ h1 {
     align-items: center;
     height: 150px;
     width: 150px;
-    background-color: black;
-    border: 5px solid white;
+    background-color: #000021;
+    border: 5px solid #c2cbf5;
     margin: 10px;
     padding: 10px;
     text-align: center;
-    color: white;
+    color: #c2cbf5;
+    border-radius: 5px;
 }
 
 .card img {
