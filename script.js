@@ -1,9 +1,15 @@
 const GameField = document.getElementById("game-field");
+
 const DwImages = ["dw-armored-knight.webP", "dw-axe-knight.webP", "dw-blue-dragon.webP", "dw-demon-knight.webP", "dw-drakee.webP", "dw-drakeema.webP", "dw-droll.webP", "dw-drollmagi.webP", "dw-druin.webP", "dw-druinlord.webP", "dw-ghost.webP", "dw-goldman.webP", "dw-golem.webP", "dw-green-dragon.webP", "dw-knight.webP", "dw-magician.webP", "dw-magidrakee.webP", "dw-magiwyvern.webP", "dw-metal-scorpion.webP", "dw-metal-slime.webP", "dw-poltergeist.webP", "dw-red-dragon.webP", "dw-red-slime.webP", "dw-rogue-scorpion.webP", "dw-scorpion.webP", "dw-skeleton.webP", "dw-slime.webP", "dw-specter.webP", "dw-starwyvern.webP", "dw-stoneman.webP", "dw-warlock.webP", "dw-werewolf.webP", "dw-wizard.webP", "dw-wolf.webP", "dw-wolflord.webP", "dw-wraith-knight.webP", "dw-wraith.webP", "dw-wyvern.webP"];
 const DwNames = ["Armored Knight", "Axe Knight", "Blue Dragon", "Demon Knight", "Drakee", "Drakeema", "Droll", "Drollmagi", "Druin", "Druinlord", "Ghost", "Goldman", "Golem", "Green Dragon", "Knight", "Magician", "Magidrakee", "Magiwyvern", "Metal Scorpion", "Metal Slime", "Poltergeist", "Red Dragon", "Red Slime", "Rouge Scorpion", "Scorpion", "Skeleton", "Slime", "Specter", "Starwyvern", "Stoneman", "Warlock", "Werewolf", "Wizard", "Wolf", "Wolflord", "Wraith Knight", "Wraith", "Wyvern"];
-const themes = ["dw"];
-const themeImages = [DwImages];
-const themeNames = [DwNames];
+
+const EbbImages = ["ebb-alarm-ghost.webP", "ebb-alligator.webP", "ebb-armor.webP", "ebb-bag-lady.webP", "ebb-barbot.webP", "ebb-b-b-gang.webP", "ebb-bear.webP", "ebb-big-foot.webP", "ebb-big-woodoh.webP", "ebb-bionic-bat.webP", "ebb-bioniccenti.webP", "ebb-BionicScorp.webP", "ebb-bison.webP", "ebb-blue-starman.webP", "ebb-bomber.webP", "ebb-buffalo.webP", "ebb-centipede.webP", "ebb-cerebrum.webP", "ebb-cougar.webP", "ebb-crocodile.webP", "ebb-crow.webP", "ebb-dadseyes.webP", "ebb-dr-distorto.webP", "ebb-dust-ball.webP", "ebb-eagle.webP", "ebb-elephant.webP", "ebb-energy-robot.webP", "ebb-fire-ball.webP", "ebb-fly.webP", "ebb-foureyes.webP", "ebb-fugitive.webP", "ebb-gabilan.webP", "ebb-gang-zombie.webP", "ebb-gargoyle.webP", "ebb-ghost.webP", "ebb-giga-borg.webP", "ebb-gorilla.webP", "ebb-grizzly-bear.webP", "ebb-groucho.webP", "ebb-hippie.webP", "ebb-hyena.webP", "ebb-juana.webP", "ebb-kelly.webP", "ebb-lamp.webP", "ebb-last-starman.webP", "ebb-lil-saucer.webP", "ebb-mad-car.webP", "ebb-mad-truck.webP", "ebb-magic-snail.webP", "ebb-maniac-truck.webP", "ebb-mega-borg.webP", "ebb-momseyes.webP", "ebb-mook.webP", "ebb-mr-bat.webp", "ebb-nancy.webP", "ebb-nasty-zombie.webP", "ebb-oh-mook.webP", "ebb-old-robot.webP", "ebb-omega-borg.webP", "ebb-omega-saucer.webP", "ebb-polar-bear.webP", "ebb-pseudozombi.webP", "ebb-psychocar.webP", "ebb-psycho-truck.webP", "ebb-raeb-yddet.webP", "ebb-rattlesnake.webP", "ebb-rat.webP", "ebb-red-snake.webP", "ebb-rockoyle.webP", "ebb-rope.webP", "ebb-scorpion.webP", "ebb-scrapper.webP", "ebb-seagull.webP", "ebb-shroudley.webP", "ebb-silver-wolf.webP", "ebb-skunk.webP", "ebb-sky-yddet.webP", "ebb-snake.webP", "ebb-spider.webP", "ebb-starman.webP", "ebb-star-miner.webP", "ebb-stray-dog.webP", "ebb-super-energy.webP", "ebb-tarantula.webP", "ebb-tiger.webP", "ebb-titanees.webP", "ebb-titanian.webP", "ebb-ullrich.webP", "ebb-ultra-barbot.webP", "ebb-wally.webP", "ebb-watcher.webP", "ebb-wolf.webP", "ebb-woodoh.webP", "ebb-zombie.webP"];
+const EbbNames = ["Alarm Ghost", "Alligator", "Armor", "Bag Lady", "Barbot", "B. B. Gang", "Bear", "Big Foot", "Big Woodoh", "Bionic Bat", "BionicCenti", "BionicScorp", "Bison", "Blue Starman", "Bomber", "Buffalo", "Centipede", "Cerebrum", "Cougar", "Crocodile", "Crow", "Dadseyes", "Dr. Distorto", "Dust Ball", "Eagle", "Elephant", "Energy Robot", "Fire Ball", "Fly", "Foureyes", "Fugitive", "Gabilan", "Gang Zombie", "Gargoyle", "Ghost", "Giga Borg", "Gorilla", "Grizzly Bear", "Groucho", "Hippie", "Hyena", "Juana", "Kelly", "Lamp", "Last Starman", "Lil' Saucer", "Mad Car", "Mad Truck", "Magic Snail", "Maniac Truck", "Mega Borg", "Momseyes", "Mook", "Mr. Bat", "Nancy", "Nasty Zombie", "Oh-Mook", "Old Robot", "Omega Borg", "Omega Saucer", "Polar Bear", "PseudoZombi", "PsychoCar", "Psycho Truck", "Raeb Yddet", "Rattlesnake", "Rat", "Red Snake", "Rockoyle", "Rope", "Scorpion", "Scrapper", "Seagull", "Shroudley", "Silver Wolf", "Skunk", "Sky Yddet", "Snake", "Spider", "Starman", "Star Miner", "Stray Dog", "Super Energy", "Tarantula", "Tiger", "Titanees", "Titanian", "Ullrich", "Ultra Barbot", "Wally", "Watcher", "Wolf",  "Woodoh", "Zombie"];
+
+
+const themes = ["dw", "ebb"];
+const themeImages = [DwImages, EbbImages];
+const themeNames = [DwNames, EbbNames];
 
 let images = [];
 let names = [];
@@ -147,6 +153,6 @@ function startGame(theme) {
 }
 
 window.onload = (event) => {
-    startGame("dw");
+    startGame("ebb");
     
 }
